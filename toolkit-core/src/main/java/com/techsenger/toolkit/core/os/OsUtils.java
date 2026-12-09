@@ -22,52 +22,30 @@ package com.techsenger.toolkit.core.os;
  */
 public final class OsUtils {
 
-    private static final OperatingSystem OS = detectOperatingSystem();
-
     public static boolean isWindows() {
-        return OS == OperatingSystem.WINDOWS;
+        return OperatingSystem.getCurrent().getName() == OperatingSystemName.WINDOWS;
     }
 
     public static boolean isMac() {
-        return OS == OperatingSystem.MAC;
+        return OperatingSystem.getCurrent().getName() == OperatingSystemName.MAC;
     }
 
     public static boolean isLinux() {
-        return OS == OperatingSystem.LINUX;
+        return OperatingSystem.getCurrent().getName() == OperatingSystemName.LINUX;
     }
 
     public static boolean isFreeBsd() {
-        return OS == OperatingSystem.FREEBSD;
+        return OperatingSystem.getCurrent().getName() == OperatingSystemName.FREEBSD;
     }
 
     public static boolean isSolaris() {
-        return OS == OperatingSystem.SOLARIS;
+        return OperatingSystem.getCurrent().getName() == OperatingSystemName.SOLARIS;
     }
 
     public static boolean isUnix() {
-        return OS == OperatingSystem.LINUX || OS == OperatingSystem.FREEBSD
-                || OS == OperatingSystem.MAC || OS == OperatingSystem.SOLARIS;
-    }
-
-    public static OperatingSystem getOs() {
-        return OS;
-    }
-
-    private static OperatingSystem detectOperatingSystem() {
-        var name = System.getProperty("os.name").toLowerCase();
-        if (name.contains("win")) {
-            return OperatingSystem.WINDOWS;
-        } else if (name.contains("mac")) {
-            return OperatingSystem.MAC;
-        } else if (name.contains("linux")) {
-            return OperatingSystem.LINUX;
-        } else if (name.contains("free")) {
-            return OperatingSystem.FREEBSD;
-        } else if (name.contains("sunos")) {
-            return OperatingSystem.SOLARIS;
-        } else {
-            return null;
-        }
+        var name = OperatingSystem.getCurrent().getName();
+        return name == OperatingSystemName.LINUX || name == OperatingSystemName.FREEBSD
+                || name == OperatingSystemName.MAC || name == OperatingSystemName.SOLARIS;
     }
 
     private OsUtils() {
